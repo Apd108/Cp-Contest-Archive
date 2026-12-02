@@ -1,63 +1,87 @@
-#include<bits/stdc++.h>
+#include <bits/stdc++.h>
 using namespace std;
-#define int long long
 
-void solve(){
-    int n,k;
+using ll = long long;
+using vll = vector<ll>;
+using pll = pair<ll, ll>;
+
+#define pb push_back
+#define pp pop_back()
+#define ff first
+#define ss second
+#define all(x) (x).begin(), (x).end()
+#define rall(x) (x).rbegin(), (x).rend()
+#define rev(x) reverse(all(x))
+#define sz(x) (ll)(x).size()
+#define maxe(x) *max_element(all(x))
+#define mine(x) *min_element(all(x))
+#define occ(x, v) (ll)count(all(x), v)
+#define uniq(x) (x).erase(unique(all(x)), (x).end())
+#define acc(x) accumulate(all(x), 0LL)
+#define psum(a, p) partial_sum(all(a), (p).begin() + 1)
+#define lb(x, v) (ll)(lower_bound(all(x), v) - (x).begin())
+#define ub(x, v) (ll)(upper_bound(all(x), v) - (x).begin())
+#define nl '\n'
+
+const ll MOD = 1e9 + 7;
+const ll INF = 1e18;
+
+void yes() { cout << "YES\n"; }
+void no() { cout << "NO\n"; }
+ll ceil_div(ll a, ll b) { return (a + b - 1) / b; }
+
+void solve() {
+    ll n,k;
     cin >> n >> k;
     string s;
     cin >> s;
-    vector<int>v;
-    int cnt=1;
-    for(int i=0;i<n;i++){
-        if(s[i]==s[i+1]) cnt++;
+    ll i=0,j=0;
+    ll ans=INT_MIN;
+    ll cnt=0;
+    ll k1=k;
+    while(i<n && j<n){
+        if(s[j]=='b'){
+            if(k!=0){
+                k--;
+                cnt=j-i+1;
+                j++;
+            }
+            else{
+                ans=max(ans,cnt);
+                if(s[i]=='b') k++;
+                i++;
+            }
+        }
         else{
-            v.push_back(cnt);
-            cnt=1;
+            cnt=j-i+1;
+            j++;
         }
     }
-    int i=0;
-    int sum1=0,sum2=0;
-    int temp=k;
-    while(k>=0 && i<v.size()){
-        if(i%2==0){
-            sum1+=v[i];
-            if(k==0) break;
-        }
-        else if(i%2==1 && k!=0){
-            if(v[i]>k){
-                sum1+=v[i];
-                k-=v[i];
+    ans=max(ans,cnt);
+    i=0;j=0;cnt=0;
+    while(i<n && j<n){
+        if(s[j]=='a'){
+            if(k1!=0){
+                k1--;
+                cnt=j-i+1;
+                j++;
             }
             else{
-                sum1+=k;
-                k=0;
+                ans=max(ans,cnt);
+                if(s[i]=='a') k1++;
+                i++;
             }
         }
-        i++;
+        else{
+            cnt=j-i+1;
+            j++;
+        }
     }
-    i=0;
-    while(temp>=0 && i<v.size()){
-        if(i%2==1){
-            sum2+=v[i];
-            if(k==0) break;
-        }
-        else if(i%2==0 && temp!=0){
-            if(v[i]>temp){
-                sum2+=v[i];
-                temp-=v[i];
-            }
-            else{
-                sum2+=temp;
-                temp=0;
-            }
-        }
-        i++;
-    }
-    cout << max(sum1,sum2);
+    ans=max(ans,cnt);
+    cout << ans << nl;
 }
 
-int32_t main(){
+int main() {
     ios_base::sync_with_stdio(false);
     cin.tie(NULL);
     {
